@@ -43,10 +43,14 @@ paths:
           description: Unique reference number for the case
           schema:
             type: string
+        - $ref: "#/components/parameters/CorrelationId"
 
       responses:
         '200':
           description:  Case found
+          headers:
+            X-Correlation-Id:
+              $ref: "#/components/headers/CorrelationId"
           content:
             application/json:
               schema:
@@ -59,14 +63,39 @@ paths:
                     reportingRestrictions: false
         '400':
           description: Bad input parameter
+          headers:
+            X-Correlation-Id:
+              $ref: "#/components/headers/CorrelationId"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         '404':
           description: Case Not Found
+          headers:
+            X-Correlation-Id:
+              $ref: "#/components/headers/CorrelationId"
 
 components:
+  parameters:
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      description: |
+        Optional ID used to follow this request through the gateway, this API and its backends.
+        If omitted, one is generated. The same value is returned in the X-Correlation-Id response header.
+      schema:
+        type: string
+      example: 3f2c1a8e-5b7d-4e2a-9c1f-0d6b8a4e7f21
+
+  headers:
+    CorrelationId:
+      description: The request's correlation ID, as sent by the caller or generated if none was sent.
+      schema:
+        type: string
+      example: 3f2c1a8e-5b7d-4e2a-9c1f-0d6b8a4e7f21
+
   securitySchemes:
     bearerAuth:
       type: http
