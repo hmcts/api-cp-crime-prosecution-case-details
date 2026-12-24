@@ -81,7 +81,7 @@ jobs:
 
       - name: Fail on breaking changes
         if: steps.base.outputs.skip == 'false'
-        uses: oasdiff/oasdiff-action/breaking@e121779cea29e45c91eb4c399bc45a53efddf584 # v0.2.6
+        uses: oasdiff/oasdiff-action/breaking@3fe3c9d05cf99c7b9e85983096bba7cfada9d1d9 # v0.2.8
         with:
           base: base/src/main/resources/openapi/openapi-spec.yml
           revision: src/main/resources/openapi/openapi-spec.yml
