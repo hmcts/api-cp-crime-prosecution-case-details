@@ -36,8 +36,9 @@ token_exchange = {
   audience  = "54de515d-d49d-469f-9a1c-e0c801b283fd" # spn_amp_api_pcd_publisher (mdv)
   clients = {
     amp-test-external-client = {
-      amp_client_id      = "378a2954-c99b-4f8d-a35b-e0e70ecd3ea5"
-      producer_client_id = "6e2b811a-29f0-40a3-9af8-2ad42c62d0cd" # amp-cpaccess-consumer-poc-sbox
+      amp_client_id_ext_entra = "378a2954-c99b-4f8d-a35b-e0e70ecd3ea5"
+      amp_client_id_cnp_entra = "6e2b811a-29f0-40a3-9af8-2ad42c62d0cd"
+      cp_access_app_name      = "amp-cpaccess-consumer-poc-sbox"
     }
   }
   # Every client must call with its own subscription key (see consumers above), otherwise it gets 403.
